@@ -23,13 +23,13 @@ install () {
   sudo dnf -y install binutils fuse fuse-libs qt5-qttools
   ! test -d /home/$user_name/.local/share/applications && sudo mkdir /home/$user_name/.local/share/applications
   mkdir packettracer
-  ar -x $selected_installer --output=packettracer
+  ar -x "$selected_installer" --output=packettracer
   tar -xvf packettracer/control.tar.xz --directory=packettracer
   tar -xvf packettracer/data.tar.xz --directory=packettracer 
   sudo cp -r packettracer/opt /
   ! test -d /usr/local/bin && sudo mkdir /usr/local/bin
   sudo ln -sf /opt/pt/packettracer.AppImage /usr/local/bin/packettracer
-  /usr/local/bin/packettracer --pt-activate
+  sudo /usr/local/bin/packettracer --pt-activate || true
   sudo ./packettracer/postinst
   sudo xdg-desktop-menu uninstall /usr/share/applications/cisco-pt*.desktop
   sudo update-mime-database /usr/share/mime
@@ -60,14 +60,14 @@ locate_installers () {
 
   echo -e "${Green}${Bold}Searching for installers in user home...${Color_Off}\n"
   c=1
-  for installer in $(find $installer_search_path -type f -name "Cisco*Packet*.deb" -o -name "Packet*Tracer*.deb" -o -name "CiscoPacketTracer_900_Ubuntu_64bit.deb"); do
+  for installer in $(find "$installer_search_path" -type f -name "Cisco*Packet*.deb" -o -name "Packet*Tracer*.deb" -o -name "CiscoPacketTracer_*.deb"); do
     localized_installers[$c]=$installer
     ((c++))
   done
 
   clear
 
-  if [[ -z "${localized_installers[@]}" ]]; then
+  if [ ${#localized_installers[@]} -eq 0 ]; then
     echo -e "\n${Red}${Bold}Packet Tracer installer not found in ${installer_search_path}."
     echo -e "Expected filename pattern: ${Bold}CiscoPacketTracer_<version>_Ubuntu_64bit.deb"
     echo -e "For example: ${Bold}CiscoPacketTracer_900_Ubuntu_64bit.deb${Color_Off}\n"

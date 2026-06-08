@@ -23,6 +23,8 @@ Now, the script accepts these command line options:
 - [x] Fedora 40 ([F40 End of Life 2025-05-13](https://fedorapeople.org/groups/schedule/f-40/f-40-key-tasks.html))
 - [x] Fedora 41
 - [x] Fedora 42
+- [x] Fedora 43
+- [x] Fedora 44
 
 > [!Note]
 > If you are using a distribution that is based on Fedora, this script will probably still work. If not, open an issue. I will not list any Fedora based distro here.
